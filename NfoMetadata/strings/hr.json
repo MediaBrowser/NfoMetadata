@@ -1,13 +1,13 @@
 {
-  "HeaderKodiMetadataHelp": "To enable or disable Nfo metadata files, edit a library in Emby library setup and locate the metadata savers section. Changes to metadata settings will only apply to new content added to your library. To apply the changes to existing titles, you'll need to refresh their metadata manually.",
-  "LabelKodiMetadataUser": "Save user watch data to nfo's for",
-  "LabelKodiMetadataUserHelp": "Enable this to save watch data to Nfo files for other applications to utilize.",
-  "LabelKodiMetadataDateFormat": "Format datuma izdanja:",
-  "LabelKodiMetadataDateFormatHelp": "Svi datumi unutar NFO-a biti će čitani i pisani koristeći ovaj format.",
-  "LabelKodiMetadataSaveImagePaths": "Spremanje staze slika unutar NFO datoteka",
-  "LabelKodiMetadataSaveImagePathsHelp": "Preporuča se ako imate nazive datoteka slika koje ne udovoljavaju Kodi smjernicama.",
-  "LabelKodiMetadataEnablePathSubstitution": "Omoguči zamjensku putanju",
-  "LabelKodiMetadataEnablePathSubstitutionHelp": "Omogućuje zamjensku putanju putanje slika koristeći serverskih postavka  zamjenske putanje.",
-  "LabelKodiMetadataEnableExtraThumbs": "Kopiraj ekstra fanart u ekstra sličicu",
-  "LabelKodiMetadataEnableExtraThumbsHelp": "Prilikom preuzimanja slike mogu biti spremljene u oba ekstra fanart i pomoćnim sličicama za maksimalnu kompatibilnosti Kodi korisničkog sučelja."
+  "HeaderKodiMetadataHelp": "Kako biste omogućili ili onemogućili Nfo datoteke s metapodacima, uredite mediateku u Emby mediateka postavkama i pronađite odjeljak za spremanje metapodataka (spremišta metapodataka). Promjene postavki metapodataka primijenit će se samo na novi sadržaj dodan u vašu mediateku. Kako biste primijenili promjene na postojeće naslove, morat ćete ručno osvježiti njihove metapodatke.",
+  "LabelKodiMetadataUser": "Spremi podatke o praćenju korisnika u Nfo za",
+  "LabelKodiMetadataUserHelp": "Omogućite ovo kako biste podatke o gledanju spremili u Nfo datoteke koje mogu koristiti druge aplikacije.",
+  "LabelKodiMetadataDateFormat": "Format datuma izlaska",
+  "LabelKodiMetadataDateFormatHelp": "Svi datumi unutar Nfo datoteka čitat će se i zapisivati koristeći ovaj format.",
+  "LabelKodiMetadataSaveImagePaths": "Spremi putanje do slika unutar Nfo datoteka",
+  "LabelKodiMetadataSaveImagePathsHelp": "Ovo se preporučuje samo ako imate drugi softver koji koristi Nfo datoteke i zahtijeva to.",
+  "LabelKodiMetadataEnablePathSubstitution": "Omogući zamjenu putanja",
+  "LabelKodiMetadataEnablePathSubstitutionHelp": "Omogućuje zamjenu putanja do slika korištenjem postavki poslužitelja za zamjenu putanja.",
+  "LabelKodiMetadataEnableExtraThumbs": "Kopiraj dodatni fan art u dodatne sličica",
+  "LabelKodiMetadataEnableExtraThumbsHelp": "Prilikom preuzimanja slika, one se po potrebi mogu spremiti u mape „dodatni fan art“ i „dodatne sličice“. To se preporučuje samo ako koristite drugi softver koji to zahtijeva."
 }
