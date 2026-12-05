@@ -612,9 +612,9 @@ namespace NfoMetadata.Parsers
                         {
                             using (var subtree = reader.ReadSubtree())
                             {
-                                var person = await GetPersonFromXmlNode(subtree).ConfigureAwait(false);
+                                var person = await GetPersonFromXmlNode(subtree, PersonType.Actor).ConfigureAwait(false);
 
-                                if (!string.IsNullOrWhiteSpace(person.Name))
+                                if (!string.IsNullOrWhiteSpace(person?.Name))
                                 {
                                     itemResult.AddPerson(person);
                                 }
@@ -1151,11 +1151,12 @@ namespace NfoMetadata.Parsers
         /// </summary>
         /// <param name="reader">The reader.</param>
         /// <returns>IEnumerable{PersonInfo}.</returns>
-        private async Task<PersonInfo> GetPersonFromXmlNode(XmlReader reader)
+        private async Task<PersonInfo> GetPersonFromXmlNode(XmlReader reader, PersonType? defaultPersonType)
         {
             var name = string.Empty;
-            var type = PersonType.Actor;  // If type is not specified assume actor
-            var role = string.Empty;
+            string type = null;
+            string role = null;
+            string subrole = null;
             int? sortOrder = null;
             string imageUrl = null;
 
@@ -1178,16 +1179,12 @@ namespace NfoMetadata.Parsers
                             break;
 
                         case "type":
-                            if (Enum.TryParse(await reader.ReadElementContentAsStringAsync().ConfigureAwait(false) ?? string.Empty, true, out PersonType personType))
-                            {
-                                type = personType;
-                            }
+                            type = await reader.ReadElementContentAsStringAsync().ConfigureAwait(false);
                             break;
 
                         case "role":
                             {
                                 var val = await reader.ReadElementContentAsStringAsync().ConfigureAwait(false);
-
                                 if (!string.IsNullOrWhiteSpace(val))
                                 {
                                     role = val;
@@ -1197,11 +1194,9 @@ namespace NfoMetadata.Parsers
                         case "sortorder":
                             {
                                 var val = await reader.ReadElementContentAsStringAsync().ConfigureAwait(false);
-
                                 if (!string.IsNullOrEmpty(val))
                                 {
-                                    int intVal;
-                                    if (int.TryParse(val, NumberStyles.Integer, CultureInfo.InvariantCulture, out intVal))
+                                    if (int.TryParse(val, NumberStyles.Integer, CultureInfo.InvariantCulture, out var intVal))
                                     {
                                         sortOrder = intVal;
                                     }
@@ -1211,7 +1206,6 @@ namespace NfoMetadata.Parsers
                         case "thumb":
                             {
                                 var val = await reader.ReadElementContentAsStringAsync().ConfigureAwait(false);
-
                                 if (!string.IsNullOrEmpty(val))
                                 {
                                     imageUrl = val;
@@ -1239,11 +1233,34 @@ namespace NfoMetadata.Parsers
                 }
             }
 
+            PersonType? personType = defaultPersonType;
+
+            if (!string.IsNullOrEmpty(type))
+            {
+                if (Enum.TryParse(type, true, out PersonType parsedPersonType))
+                {
+                    personType = parsedPersonType;
+                }
+            }
+            else if (!string.IsNullOrEmpty(role))
+            {
+                if (Enum.TryParse(role, true, out PersonType parsedPersonType))
+                {
+                    personType = parsedPersonType;
+                    role = null;
+                }
+            }
+
+            if (!personType.HasValue)
+            {
+                return null;
+            }
+
             return new PersonInfo
             {
                 Name = name.Trim(),
                 Role = role,
-                Type = type,
+                Type = personType.Value,
                 ProviderIds = providerIds,
                 ImageUrl = imageUrl,
             };
