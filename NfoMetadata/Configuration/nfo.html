@@ -1,37 +1,42 @@
 ﻿<div is="emby-scroller" class="view flex flex-direction-column scrollFrameY flex-grow" data-horizontal="false" data-forcescrollbar="true" data-centerfocus="true" data-bindheader="true" data-controller="__plugin/nfojs" data-title="Nfo Metadata">
-    <div class="scrollSlider flex-grow flex-direction-column padded-left padded-left-page padded-right padded-top-page padded-bottom-page">
+    <div class="scrollSlider flex-grow flex-direction-column padded-left padded-left-page padded-right padded-top-page padded-bottom-page settingsContainer">
 
-        <form class="auto-center">
-            <div class="infoBanner" style="margin-bottom:1.8em;">
+        <form class="auto-center fieldsets">
+            <div class="infoBanner fieldsets-item">
                 ${HeaderKodiMetadataHelp}
             </div>
 
-            <div class="selectContainer">
-                <select is="emby-select" name="selectUser" class="selectUser" label="${LabelKodiMetadataUser}"></select>
-                <div class="fieldDescription">${LabelKodiMetadataUserHelp}</div>
-            </div>
+            <fieldset>
+                <div class="fieldset-fields">
+                    <div class="selectContainer fieldset-field">
+                        <select is="emby-select" name="selectUser" class="selectUser" label="${LabelKodiMetadataUser}"></select>
+                        <div class="fieldDescription">${LabelKodiMetadataUserHelp}</div>
+                    </div>
 
-            <div class="selectContainer">
-                <select is="emby-select" name="selectReleaseDateFormat" class="selectReleaseDateFormat" label="${LabelKodiMetadataDateFormat}">
-                    <option value="yyyy-MM-dd">yyyy-MM-dd</option>
-                </select>
-                <div class="fieldDescription">${LabelKodiMetadataDateFormatHelp}</div>
-            </div>
-            <div class="checkboxContainer checkboxContainer-withDescription">
-                <label>
-                    <input type="checkbox" is="emby-checkbox" class="chkSaveImagePaths" />
-                    <span>${LabelKodiMetadataSaveImagePaths}</span>
-                </label>
-                <div class="fieldDescription checkboxFieldDescription">${LabelKodiMetadataSaveImagePathsHelp}</div>
-            </div>
-            <div class="checkboxContainer checkboxContainer-withDescription">
-                <label>
-                    <input type="checkbox" is="emby-checkbox" class="chkEnableExtraThumbs" />
-                    <span>${LabelKodiMetadataEnableExtraThumbs}</span>
-                </label>
-                <div class="fieldDescription checkboxFieldDescription">${LabelKodiMetadataEnableExtraThumbsHelp}</div>
-            </div>
-            <div><button is="emby-button" type="submit" class="raised button-submit block"><span>${Save}</span></button></div>
+                    <div class="selectContainer fieldset-field">
+                        <select is="emby-select" name="selectReleaseDateFormat" class="selectReleaseDateFormat" label="${LabelKodiMetadataDateFormat}">
+                            <option value="yyyy-MM-dd">yyyy-MM-dd</option>
+                        </select>
+                        <div class="fieldDescription">${LabelKodiMetadataDateFormatHelp}</div>
+                    </div>
+                    <div class="toggleContainer fieldset-field">
+                        <label>
+                            <input type="checkbox" is="emby-toggle" class="chkSaveImagePaths" />
+                            <span class="toggleLabel">${LabelKodiMetadataSaveImagePaths}</span>
+                        </label>
+                        <div class="fieldDescription toggleFieldDescription">${LabelKodiMetadataSaveImagePathsHelp}</div>
+                    </div>
+                    <div class="toggleContainer fieldset-field">
+                        <label>
+                            <input type="checkbox" is="emby-toggle" class="chkEnableExtraThumbs" />
+                            <span class="toggleLabel">${LabelKodiMetadataEnableExtraThumbs}</span>
+                        </label>
+                        <div class="fieldDescription toggleFieldDescription">${LabelKodiMetadataEnableExtraThumbsHelp}</div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <button is="emby-button" type="submit" class="raised button-submit block fieldsets-item"><span>${Save}</span></button>
         </form>
     </div>
 </div>

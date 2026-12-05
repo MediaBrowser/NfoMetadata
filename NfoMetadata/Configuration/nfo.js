@@ -1,4 +1,4 @@
-﻿define(['baseView', 'loading', 'globalize', 'emby-input', 'emby-button', 'emby-select', 'emby-checkbox', 'emby-scroller'], function (BaseView, loading, globalize) {
+﻿define(['baseView', 'loading', 'globalize', 'emby-input', 'emby-button', 'emby-select', 'emby-toggle', 'emby-scroller'], function (BaseView, loading, globalize) {
     'use strict';
 
     function loadPage(page, config) {
